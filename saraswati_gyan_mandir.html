@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saraswati Gyan Mandir Junior High School</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --deep-saffron: #E55A00;
+    --gold: #D4AF37;
+    --gold-light: #F0D060;
+    --maroon: #800020;
+    --cream: #FFF8EE;
+    --cream2: #FFF3E0;
+    --dark: #1A0A00;
+    --text: #3D2B1F;
+    --white: #FFFFFF;
+    --green: #2E7D32;
+    --blue: #1565C0;
+    --shadow: 0 4px 20px rgba(255,107,0,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hind', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--maroon);
+    color: #FFE0B2;
+    font-size: 0.78rem;
+    padding: 6px 0;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #FF6B00 0%, #E55A00 40%, #B8460A 100%);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .logo-circle {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-light), var(--gold));
+    border: 3px solid var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 2rem;
+    box-shadow: 0 0 20px rgba(212,175,55,0.6);
+  }
+
+  .school-info h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    line-height: 1.2;
+  }
+
+  .school-info p {
+    font-size: 0.78rem;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Hind', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn-gold { background: var(--gold); color: var(--dark); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.7); }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+  .btn-primary { background: var(--saffron); color: white; }
+  .btn-primary:hover { background: var(--deep-saffron); }
+  .btn-success { background: var(--green); color: white; }
+  .btn-success:hover { background: #1B5E20; }
+  .btn-danger { background: #C62828; color: white; }
+  .btn-danger:hover { background: #B71C1C; }
+  .btn-blue { background: var(--blue); color: white; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--dark);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .nav-inner {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .nav-tab {
+    padding: 12px 18px;
+    color: #FFB74D;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-tab:hover { color: var(--gold-light); border-bottom-color: var(--saffron); }
+  .nav-tab.active { color: var(--gold-light); border-bottom-color: var(--gold); background: rgba(255,107,0,0.15); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  /* PAGE SECTIONS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO / DASHBOARD ── */
+  .hero-banner {
+    background: linear-gradient(135deg, #FF6B00, #B8460A);
+    color: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-banner::before {
+    content: 'ॐ';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8rem;
+    opacity: 0.1;
+    font-family: serif;
+  }
+
+  .hero-banner h2 { font-family: 'Cinzel', serif; font-size: 1.6rem; margin-bottom: 8px; }
+  .hero-banner p { opacity: 0.9; }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--saffron);
+    transition: transform 0.2s;
+  }
+
+  .stat-card:hover { transform: translateY(-3px); }
+  .stat-card .num { font-size: 2rem; font-weight: 700; color: var(--saffron); }
+  .stat-card .label { color: #666; font-size: 0.85rem; margin-top: 4px; }
+  .stat-card .icon { font-size: 1.5rem; margin-bottom: 8px; }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: linear-gradient(90deg, var(--saffron), var(--deep-saffron));
+    color: white;
+    padding: 14px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .card-body { padding: 20px; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  th { background: #FFF3E0; color: var(--maroon); padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--saffron); }
+  td { padding: 10px 12px; border-bottom: 1px solid #F0E0D0; }
+  tr:hover td { background: #FFF8EE; }
+  tr:last-child td { border-bottom: none; }
+
+  /* FORM */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--maroon); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 9px 12px;
+    border: 1.5px solid #DDD;
+    border-radius: 7px;
+    font-family: 'Hind', sans-serif;
+    font-size: 0.875rem;
+    transition: border-color 0.2s;
+    background: #FAFAFA;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--saffron);
+    background: white;
+  }
+
+  /* BADGE */
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+  .badge-success { background: #E8F5E9; color: #2E7D32; }
+  .badge-warning { background: #FFF3E0; color: #E65100; }
+  .badge-danger { background: #FFEBEE; color: #C62828; }
+  .badge-info { background: #E3F2FD; color: #1565C0; }
+
+  /* NOTICE BOARD */
+  .notice-item {
+    border-left: 4px solid var(--saffron);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    background: #FFF8EE;
+    border-radius: 0 8px 8px 0;
+  }
+  .notice-item h4 { font-size: 0.9rem; color: var(--maroon); margin-bottom: 3px; }
+  .notice-item p { font-size: 0.8rem; color: #666; }
+  .notice-date { font-size: 0.72rem; color: #999; margin-top: 4px; }
+
+  /* TIMETABLE */
+  .timetable { overflow-x: auto; }
+  .tt-grid { display: grid; grid-template-columns: 100px repeat(6, 1fr); gap: 4px; min-width: 700px; }
+  .tt-cell {
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    text-align: center;
+  }
+  .tt-head { background: var(--maroon); color: white; font-weight: 600; }
+  .tt-time { background: #FFF3E0; color: var(--maroon); font-weight: 500; }
+  .tt-subject { background: white; border: 1px solid #F0D0A0; color: var(--text); }
+
+  /* ATTENDANCE */
+  .att-row { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0E0D0; gap: 12px; }
+  .att-row:last-child { border-bottom: none; }
+  .att-name { flex: 1; font-size: 0.875rem; }
+  .att-toggle { display: flex; gap: 6px; }
+  .att-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #DDD;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .att-btn.present { background: #E8F5E9; border-color: #2E7D32; color: #2E7D32; }
+  .att-btn.absent { background: #FFEBEE; border-color: #C62828; color: #C62828; }
+  .att-btn.inactive { background: #F5F5F5; color: #999; border-color: #DDD; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 14px;
+    width: 90%;
+    max-width: 560px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-header {
+    background: linear-gradient(90deg, var(--saffron), var(--deep-saffron));
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 14px 14px 0 0;
+  }
+  .modal-header h3 { font-family: 'Cinzel', serif; font-size: 1rem; }
+  .modal-close { background: none; border: none; color: white; font-size: 1.3rem; cursor: pointer; opacity: 0.8; }
+  .modal-close:hover { opacity: 1; }
+  .modal-body { padding: 20px; }
+
+  /* RESULT */
+  .result-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .result-pass { background: #E8F5E9; border: 2px solid #2E7D32; }
+  .result-fail { background: #FFEBEE; border: 2px solid #C62828; }
+
+  /* MARQUEE */
+  .marquee-wrap { background: var(--gold); padding: 6px 0; overflow: hidden; }
+  .marquee { display: inline-block; white-space: nowrap; animation: marquee 25s linear infinite; font-size: 0.85rem; font-weight: 500; color: var(--dark); padding: 0 100%; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SEARCH */
+  .search-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .search-box input {
+    flex: 1;
+    padding: 9px 14px;
+    border: 1.5px solid #DDD;
+    border-radius: 8px;
+    font-size: 0.875rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header-main { padding: 10px 12px; gap: 10px; }
+    .school-info h1 { font-size: 1rem; }
+    .header-right { gap: 6px; }
+    .btn { padding: 6px 10px; font-size: 0.78rem; }
+  }
+
+  /* PRINT */
+  @media print {
+    nav, .header-right, .btn, .modal-overlay { display: none !important; }
+    header { position: relative; }
+  }
+
+  /* TABS within sections */
+  .inner-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .inner-tab { padding: 6px 16px; border-radius: 20px; border: 1.5px solid #DDD; cursor: pointer; font-size: 0.82rem; background: white; transition: all 0.2s; }
+  .inner-tab.active { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+  .fee-status { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F0E0D0; }
+  .fee-status:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  📍 Raniganj Kaithola, PBH &nbsp;|&nbsp; 📞 Contact: 9XXXXXXXXX &nbsp;|&nbsp; ✉ sgm.school@gmail.com &nbsp;|&nbsp; 🏫 Session: 2025–26
+</div>
+
+<header>
+  <div class="header-main">
+    <div class="logo-circle">🙏</div>
+    <div class="school-info">
+      <h1>Saraswati Gyan Mandir</h1>
+      <p>Junior High School | Raniganj Kaithola, PBH</p>
+      <p style="font-size:0.72rem; opacity:0.8;">Affiliated to U.P. Basic Education Board | Est. 1995</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-gold" onclick="openLogin()"><i class="fa fa-user"></i> Login</button>
+      <button class="btn btn-outline" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    🔔 New admission open for Session 2025-26 | Class 6 to 8 | 
+    📅 Annual Sports Day: 15 March 2026 | 
+    📝 Half-Yearly Exam Result: Click Result tab | 
+    🎉 School won District Science Fair 1st Prize | 
+    ✅ PTM Schedule: 10 March 2026 | 
+    🔔 New admission open for Session 2025-26 | Class 6 to 8 |
+    📅 Annual Sports Day: 15 March 2026 |
+    📝 Half-Yearly Exam Result: Click Result tab |
+    🎉 School won District Science Fair 1st Prize |
+    ✅ PTM Schedule: 10 March 2026
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-tab active" onclick="showPage('dashboard')"><i class="fa fa-home"></i> Dashboard</div>
+    <div class="nav-tab" onclick="showPage('students')"><i class="fa fa-users"></i> Students</div>
+    <div class="nav-tab" onclick="showPage('teachers')"><i class="fa fa-chalkboard-teacher"></i> Teachers</div>
+    <div class="nav-tab" onclick="showPage('attendance')"><i class="fa fa-calendar-check"></i> Attendance</div>
+    <div class="nav-tab" onclick="showPage('timetable')"><i class="fa fa-clock"></i> Time Table</div>
+    <div class="nav-tab" onclick="showPage('results')"><i class="fa fa-chart-bar"></i> Results</div>
+    <div class="nav-tab" onclick="showPage('fees')"><i class="fa fa-rupee-sign"></i> Fees</div>
+    <div class="nav-tab" onclick="showPage('notices')"><i class="fa fa-bell"></i> Notices</div>
+    <div class="nav-tab" onclick="showPage('about')"><i class="fa fa-info-circle"></i> About</div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="hero-banner">
+    <h2>🙏 Saraswati Gyan Mandir</h2>
+    <p>Junior High School | Raniganj Kaithola, Pratapgarh</p>
+    <p style="margin-top:8px; font-size:0.85rem; opacity:0.85;">
+      <i class="fa fa-calendar-alt"></i> &nbsp;Today: <span id="today-date"></span>
+    </p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="icon">👨‍🎓</div>
+      <div class="num">312</div>
+      <div class="label">Total Students</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">👨‍🏫</div>
+      <div class="num">18</div>
+      <div class="label">Teachers</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">🏫</div>
+      <div class="num">9</div>
+      <div class="label">Classrooms</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">✅</div>
+      <div class="num">91%</div>
+      <div class="label">Avg Attendance</div>
+    </div>
+    <div class="stat-card">
+      <div class="icon">🎓</div>
+      <div class="num">96%</div>
+      <div class="label">Pass Rate</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+    <div class="card">
+      <div class="card-header"><span><i class="fa fa-bell"></i> Latest Notices</span></div>
+      <div class="card-body">
+        <div class="notice-item">
+          <h4>Annual Sports Day</h4>
+          <p>Annual Sports Day will be held on 15 March 2026. All students must participate.</p>
+          <div class="notice-date">📅 28 Feb 2026</div>
+        </div>
+        <div class="notice-item">
+          <h4>Parent Teacher Meeting</h4>
+          <p>PTM scheduled on 10 March 2026 from 10 AM to 1 PM.</p>
+          <div class="notice-date">📅 25 Feb 2026</div>
+        </div>
+        <div class="notice-item">
+          <h4>Saraswati Puja Holiday</h4>
+          <p>School will remain closed on 3 Feb 2026 on occasion of Saraswati Puja.</p>
+          <div class="notice-date">📅 01 Feb 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span><i class="fa fa-chart-pie"></i> Class-wise Students</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>Class</th><th>Boys</th><th>Girls</th><th>Total</th></tr>
+          <tr><td>Class 6 A</td><td>28</td><td>22</td><td>50</td></tr>
+          <tr><td>Class 6 B</td><td>25</td><td>25</td><td>50</td></tr>
+          <tr><td>Class 7 A</td><td>30</td><td>22</td><td>52</td></tr>
+          <tr><td>Class 7 B</td><td>27</td><td>26</td><td>53</td></tr>
+          <tr><td>Class 8 A</td><td>29</td><td>24</td><td>53</td></tr>
+          <tr><td>Class 8 B</td><td>28</td><td>26</td><td>54</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STUDENTS ══════════ -->
+<div class="page" id="page-students">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+    <h2 style="font-family:'Cinzel',serif; color:var(--maroon);">Student Management</h2>
+    <button class="btn btn-primary" onclick="openModal('modal-add-student')"><i class="fa fa-plus"></i> Add Student</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span><i class="fa fa-users"></i> Student List</span>
+      <select class="btn btn-outline" style="font-size:0.8rem; padding:4px 10px;" id="class-filter" onchange="filterStudents()">
+        <option value="all">All Classes</option>
+        <option>Class 6 A</option><option>Class 6 B</option>
+        <option>Class 7 A</option><option>Class 7 B</option>
+        <option>Class 8 A</option><option>Class 8 B</option>
+      </select>
+    </div>
+    <div class="card-body">
+      <div class="search-box">
+        <input type="text" id="student-search" placeholder="🔍 Search by name or roll number..." oninput="filterStudents()">
+      </div>
+      <table id="student-table">
+        <thead>
+          <tr><th>#</th><th>Roll No</th><th>Student Name</th><th>Class</th><th>Father's Name</th><th>Mobile</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="student-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TEACHERS ══════════ -->
+<div class="page" id="page-teachers">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+    <h2 style="font-family:'Cinzel',serif; color:var(--maroon);">Staff Management</h2>
+    <button class="btn btn-primary" onclick="openModal('modal-add-teacher')"><i class="fa fa-plus"></i> Add Teacher</button>
+  </div>
+  <div class="card">
+    <div class="card-header"><i class="fa fa-chalkboard-teacher"></i> Teaching Staff</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Subject</th><th>Class Incharge</th><th>Qualification</th><th>Contact</th><th>Status</th></tr></thead>
+        <tbody id="teacher-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ATTENDANCE ══════════ -->
+<div class="page" id="page-attendance">
+  <h2 style="font-family:'Cinzel',serif; color:var(--maroon); margin-bottom:16px;">Attendance</h2>
+  <div class="card">
+    <div class="card-header"><i class="fa fa-calendar-check"></i> Mark Attendance</div>
+    <div class="card-body">
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; align-items:center;">
+        <div class="form-group" style="flex:1; min-width:140px;">
+          <label>Date</label>
+          <input type="date" id="att-date">
+        </div>
+        <div class="form-group" style="flex:1; min-width:140px;">
+          <label>Class</label>
+          <select id="att-class" onchange="loadAttendance()">
+            <option>Class 6 A</option><option>Class 6 B</option>
+            <option>Class 7 A</option><option>Class 7 B</option>
+            <option>Class 8 A</option><option>Class 8 B</option>
+          </select>
+        </div>
+        <button class="btn btn-success" onclick="markAllPresent()" style="margin-top:20px;"><i class="fa fa-check-double"></i> All Present</button>
+        <button class="btn btn-primary" onclick="saveAttendance()" style="margin-top:20px;"><i class="fa fa-save"></i> Save</button>
+      </div>
+      <div id="att-list"></div>
+      <div id="att-summary" style="margin-top:12px; padding:10px; background:#FFF3E0; border-radius:8px; font-size:0.85rem;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TIMETABLE ══════════ -->
+<div class="page" id="page-timetable">
+  <h2 style="font-family:'Cinzel',serif; color:var(--maroon); margin-bottom:16px;">Time Table</h2>
+  <div class="card">
+    <div class="card-header"><i class="fa fa-clock"></i> Weekly Schedule
+      <select class="btn btn-outline" style="font-size:0.8rem; padding:4px 10px;" id="tt-class-sel">
+        <option>Class 6 A</option><option>Class 6 B</option>
+        <option>Class 7 A</option><option>Class 7 B</option>
+        <option>Class 8 A</option><option>Class 8 B</option>
+      </select>
+    </div>
+    <div class="card-body timetable">
+      <div class="tt-grid">
+        <div class="tt-cell tt-head">Period</div>
+        <div class="tt-cell tt-head">Monday</div>
+        <div class="tt-cell tt-head">Tuesday</div>
+        <div class="tt-cell tt-head">Wednesday</div>
+        <div class="tt-cell tt-head">Thursday</div>
+        <div class="tt-cell tt-head">Friday</div>
+        <div class="tt-cell tt-head">Saturday</div>
+
+        <div class="tt-cell tt-time">07:30–08:15</div>
+        <div class="tt-cell tt-subject">Hindi</div>
+        <div class="tt-cell tt-subject">Math</div>
+        <div class="tt-cell tt-subject">English</div>
+        <div class="tt-cell tt-subject">Science</div>
+        <div class="tt-cell tt-subject">Sanskrit</div>
+        <div class="tt-cell tt-subject">Social Sci.</div>
+
+        <div class="tt-cell tt-time">08:15–09:00</div>
+        <div class="tt-cell tt-subject">Math</div>
+        <div class="tt-cell tt-subject">Hindi</div>
+        <div class="tt-cell tt-subject">Science</div>
+        <div class="tt-cell tt-subject">English</div>
+        <div class="tt-cell tt-subject">Math</div>
+        <div class="tt-cell tt-subject">Sanskrit</div>
+
+        <div class="tt-cell tt-time">09:00–09:45</div>
+        <div class="tt-cell tt-subject">English</div>
+        <div class="tt-cell tt-subject">Science</div>
+        <div class="tt-cell tt-subject">Math</div>
+        <div class="tt-cell tt-subject">Hindi</div>
+        <div class="tt-cell tt-subject">Social Sci.</div>
+        <div class="tt-cell tt-subject">Math</div>
+
+        <div class="tt-cell tt-time" style="color:#999;">09:45–10:00</div>
+        <div class="tt-cell" style="background:#F5F5F5; color:#999; grid-column: span 6; font-size:0.75rem; text-align:center;">— BREAK —</div>
+
+        <div class="tt-cell tt-time">10:00–10:45</div>
+        <div class="tt-cell tt-subject">Science</div>
+        <div class="tt-cell tt-subject">Social Sci.</div>
+        <div class="tt-cell tt-subject">Hindi</div>
+        <div class="tt-cell tt-subject">Math</div>
+        <div class="tt-cell tt-subject">English</div>
+        <div class="tt-cell tt-subject">Hindi</div>
+
+        <div class="tt-cell tt-time">10:45–11:30</div>
+        <div class="tt-cell tt-subject">Social Sci.</div>
+        <div class="tt-cell tt-subject">English</div>
+        <div class="tt-cell tt-subject">Sanskrit</div>
+        <div class="tt-cell tt-subject">Social Sci.</div>
+        <div class="tt-cell tt-subject">Hindi</div>
+        <div class="tt-cell tt-subject">Science</div>
+
+        <div class="tt-cell tt-time">11:30–12:15</div>
+        <div class="tt-cell tt-subject">Sanskrit</div>
+        <div class="tt-cell tt-subject">Sanskrit</div>
+        <div class="tt-cell tt-subject">Social Sci.</div>
+        <div class="tt-cell tt-subject">Sanskrit</div>
+        <div class="tt-cell tt-subject">Science</div>
+        <div class="tt-cell tt-subject">English</div>
+
+        <div class="tt-cell tt-time">12:15–01:00</div>
+        <div class="tt-cell tt-subject" style="background:#FFF3E0;">Drawing</div>
+        <div class="tt-cell tt-subject">Hindi</div>
+        <div class="tt-cell tt-subject" style="background:#FFF3E0;">PT/Sports</div>
+        <div class="tt-cell tt-subject">English</div>
+        <div class="tt-cell tt-subject" style="background:#FFF3E0;">Library</div>
+        <div class="tt-cell tt-subject" style="background:#E8F5E9;">Assembly</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ RESULTS ══════════ -->
+<div class="page" id="page-results">
+  <h2 style="font-family:'Cinzel',serif; color:var(--maroon); margin-bottom:16px;">Exam Results</h2>
+  <div class="card">
+    <div class="card-header"><i class="fa fa-chart-bar"></i> Enter / View Marks</div>
+    <div class="card-body">
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+        <select class="form-group" style="padding:9px 12px; border:1.5px solid #DDD; border-radius:7px;" id="res-class">
+          <option value="">Select Class</option>
+          <option>Class 6 A</option><option>Class 6 B</option>
+          <option>Class 7 A</option><option>Class 7 B</option>
+          <option>Class 8 A</option><option>Class 8 B</option>
+        </select>
+        <select class="form-group" style="padding:9px 12px; border:1.5px solid #DDD; border-radius:7px;" id="res-exam">
+          <option value="">Select Exam</option>
+          <option>Half Yearly</option>
+          <option>Annual</option>
+          <option>Monthly Test</option>
+        </select>
+        <button class="btn btn-primary" onclick="loadResults()"><i class="fa fa-search"></i> Load</button>
+      </div>
+      <div id="result-table-area"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FEES ══════════ -->
+<div class="page" id="page-fees">
+  <h2 style="font-family:'Cinzel',serif; color:var(--maroon); margin-bottom:16px;">Fee Management</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <div class="card">
+      <div class="card-header"><i class="fa fa-search"></i> Student Fee Status</div>
+      <div class="card-body">
+        <div class="search-box">
+          <input type="text" id="fee-search" placeholder="Enter Roll No or Name">
+          <button class="btn btn-primary" onclick="searchFee()"><i class="fa fa-search"></i></button>
+        </div>
+        <div id="fee-result"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><i class="fa fa-rupee-sign"></i> Fee Structure 2025-26</div>
+      <div class="card-body">
+        <table>
+          <tr><th>Fee Type</th><th>Amount</th><th>Frequency</th></tr>
+          <tr><td>Tuition Fee</td><td>₹ 150</td><td>Monthly</td></tr>
+          <tr><td>Admission Fee</td><td>₹ 500</td><td>Yearly</td></tr>
+          <tr><td>Exam Fee</td><td>₹ 200</td><td>Per Exam</td></tr>
+          <tr><td>Development Fee</td><td>₹ 100</td><td>Yearly</td></tr>
+          <tr><td>Library Fee</td><td>₹ 50</td><td>Yearly</td></tr>
+        </table>
+        <div style="margin-top:12px; padding:10px; background:#E8F5E9; border-radius:8px; font-size:0.85rem;">
+          <i class="fa fa-info-circle" style="color:var(--green)"></i>
+          Fee concession available for SC/ST/OBC students and siblings.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><i class="fa fa-list"></i> Fee Collection Records</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Receipt No</th><th>Student Name</th><th>Class</th><th>Month</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>REC001</td><td>Anjali Verma</td><td>Class 7 A</td><td>February</td><td>₹ 150</td><td>01/03/2026</td><td><span class="badge badge-success">Paid</span></td></tr>
+          <tr><td>REC002</td><td>Ramesh Kumar</td><td>Class 6 B</td><td>February</td><td>₹ 150</td><td>01/03/2026</td><td><span class="badge badge-success">Paid</span></td></tr>
+          <tr><td>REC003</td><td>Priya Tiwari</td><td>Class 8 A</td><td>February</td><td>₹ 150</td><td>–</td><td><span class="badge badge-danger">Pending</span></td></tr>
+          <tr><td>REC004</td><td>Suresh Yadav</td><td>Class 7 B</td><td>February</td><td>₹ 150</td><td>28/02/2026</td><td><span class="badge badge-success">Paid</span></td></tr>
+          <tr><td>REC005</td><td>Geeta Devi</td><td>Class 6 A</td><td>February</td><td>₹ 150</td><td>–</td><td><span class="badge badge-warning">Due</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NOTICES ══════════ -->
+<div class="page" id="page-notices">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+    <h2 style="font-family:'Cinzel',serif; color:var(--maroon);">Notice Board</h2>
+    <button class="btn btn-primary" onclick="openModal('modal-add-notice')"><i class="fa fa-plus"></i> Post Notice</button>
+  </div>
+  <div id="notice-board">
+    <div class="notice-item">
+      <span class="badge badge-danger" style="float:right">Important</span>
+      <h4>Annual Sports Day</h4>
+      <p>Annual Sports Day will be held on 15 March 2026 on the school ground. All students must wear PT uniform. Parents are cordially invited.</p>
+      <div class="notice-date">📅 28 Feb 2026 | Posted by: Headmaster</div>
+    </div>
+    <div class="notice-item">
+      <span class="badge badge-info" style="float:right">General</span>
+      <h4>Parent Teacher Meeting (PTM)</h4>
+      <p>PTM is scheduled on 10 March 2026 from 10:00 AM to 1:00 PM. All parents are requested to attend without fail.</p>
+      <div class="notice-date">📅 25 Feb 2026 | Posted by: Class Teacher</div>
+    </div>
+    <div class="notice-item">
+      <span class="badge badge-warning" style="float:right">Holiday</span>
+      <h4>Holi Holiday Notice</h4>
+      <p>School will remain closed on 13–14 March 2026 on the occasion of Holi. School will reopen on 15 March 2026.</p>
+      <div class="notice-date">📅 20 Feb 2026 | Posted by: Admin</div>
+    </div>
+    <div class="notice-item">
+      <span class="badge badge-success" style="float:right">Achievement</span>
+      <h4>District Science Fair – 1st Prize</h4>
+      <p>Students of Class 8 won the 1st Prize in the District Science Fair 2026. Congratulations to all students and teachers!</p>
+      <div class="notice-date">📅 15 Feb 2026 | Posted by: Headmaster</div>
+    </div>
+    <div class="notice-item">
+      <span class="badge badge-info" style="float:right">Exam</span>
+      <h4>Annual Exam Schedule</h4>
+      <p>Annual Examinations will be held from 1 April to 10 April 2026. Admit cards will be distributed one week before.</p>
+      <div class="notice-date">📅 10 Feb 2026 | Posted by: Exam Committee</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div class="page" id="page-about">
+  <div class="card">
+    <div class="card-header"><i class="fa fa-school"></i> About Our School</div>
+    <div class="card-body" style="line-height:1.7; color:var(--text);">
+      <div style="text-align:center; margin-bottom:20px;">
+        <div style="font-size:4rem;">🙏</div>
+        <h2 style="font-family:'Cinzel',serif; color:var(--maroon);">Saraswati Gyan Mandir Junior High School</h2>
+        <p style="color:var(--saffron); font-weight:500;">Raniganj Kaithola, Pratapgarh (PBH), Uttar Pradesh</p>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div>
+          <h3 style="color:var(--maroon); margin-bottom:8px; font-family:'Cinzel',serif;">School Details</h3>
+          <table>
+            <tr><td style="font-weight:600; padding:6px 12px 6px 0;">School Name</td><td>Saraswati Gyan Mandir Jr. H.S.</td></tr>
+            <tr><td style="font-weight:600; padding:6px 12px 6px 0;">Location</td><td>Raniganj Kaithola, PBH</td></tr>
+            <tr><td style="font-weight:600; padding:6px 12px 6px 0;">District</td><td>Pratapgarh, U.P.</td></tr>
+            <tr><td style="font-weight:600; padding:6px 12px 6px 0;">Affiliation</td><td>U.P. Basic Education Board</td></tr>
+            <tr><td style="font-weight:600; padding:6px 12px 6px 0;">Classes</td><td>6th to 8th Standard</td></tr>
+            <tr><td style="font-weight:600; padding:6px 12px 6px 0;">Medium</td><td>Hindi Medium</td></tr>
+            <tr><td style="font-weight:600; padding:6px 12px 6px 0;">Established</td><td>1995</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 style="color:var(--maroon); margin-bottom:8px; font-family:'Cinzel',serif;">Our Mission</h3>
+          <p style="font-size:0.9rem; margin-bottom:12px;">
+            To provide quality education to every child irrespective of caste, gender or economic background.
+            We believe every child has the right to learn and grow in a safe, nurturing environment.
+          </p>
+          <h3 style="color:var(--maroon); margin-bottom:8px; font-family:'Cinzel',serif;">School Motto</h3>
+          <p style="font-size:1rem; color:var(--saffron); font-style:italic; font-weight:600;">
+            "सा विद्या या विमुक्तये" — Knowledge is that which liberates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- Add Student Modal -->
+<div class="modal-overlay" id="modal-add-student">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fa fa-user-plus"></i> Add New Student</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-student')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Student Name *</label><input type="text" id="s-name" placeholder="Full Name"></div>
+        <div class="form-group"><label>Roll Number *</label><input type="text" id="s-roll" placeholder="e.g. 6A01"></div>
+        <div class="form-group"><label>Class *</label>
+          <select id="s-class">
+            <option>Class 6 A</option><option>Class 6 B</option>
+            <option>Class 7 A</option><option>Class 7 B</option>
+            <option>Class 8 A</option><option>Class 8 B</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Date of Birth</label><input type="date" id="s-dob"></div>
+        <div class="form-group"><label>Gender</label><select id="s-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="form-group"><label>Father's Name *</label><input type="text" id="s-father" placeholder="Father's Full Name"></div>
+        <div class="form-group"><label>Mother's Name</label><input type="text" id="s-mother" placeholder="Mother's Full Name"></div>
+        <div class="form-group"><label>Mobile Number *</label><input type="tel" id="s-mobile" placeholder="10-digit mobile"></div>
+        <div class="form-group"><label>Category</label><select id="s-cat"><option>General</option><option>OBC</option><option>SC</option><option>ST</option></select></div>
+        <div class="form-group"><label>Admission Date</label><input type="date" id="s-admdate"></div>
+      </div>
+      <div class="form-group" style="margin-top:12px;"><label>Address</label><textarea id="s-addr" rows="2" placeholder="Village / Ward, Post, District"></textarea></div>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-outline" onclick="closeModal('modal-add-student')" style="color:#666; margin-right:8px;">Cancel</button>
+        <button class="btn btn-success" onclick="addStudent()"><i class="fa fa-save"></i> Save Student</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Teacher Modal -->
+<div class="modal-overlay" id="modal-add-teacher">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fa fa-user-plus"></i> Add New Teacher</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-teacher')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Teacher Name *</label><input type="text" id="t-name" placeholder="Full Name"></div>
+        <div class="form-group"><label>Subject *</label>
+          <select id="t-subject">
+            <option>Hindi</option><option>English</option><option>Math</option>
+            <option>Science</option><option>Social Science</option><option>Sanskrit</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Qualification</label><input type="text" id="t-qual" placeholder="B.Ed / M.A. etc."></div>
+        <div class="form-group"><label>Class Incharge</label><select id="t-class"><option>None</option><option>Class 6 A</option><option>Class 6 B</option><option>Class 7 A</option><option>Class 7 B</option><option>Class 8 A</option><option>Class 8 B</option></select></div>
+        <div class="form-group"><label>Mobile Number</label><input type="tel" id="t-mobile" placeholder="10-digit mobile"></div>
+        <div class="form-group"><label>Joining Date</label><input type="date" id="t-join"></div>
+      </div>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-outline" onclick="closeModal('modal-add-teacher')" style="color:#666; margin-right:8px;">Cancel</button>
+        <button class="btn btn-success" onclick="addTeacher()"><i class="fa fa-save"></i> Save Teacher</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Notice Modal -->
+<div class="modal-overlay" id="modal-add-notice">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fa fa-bell"></i> Post New Notice</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-notice')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:12px;"><label>Notice Title *</label><input type="text" id="n-title" placeholder="Notice heading"></div>
+      <div class="form-group" style="margin-bottom:12px;"><label>Category</label>
+        <select id="n-cat"><option>General</option><option>Important</option><option>Holiday</option><option>Exam</option><option>Achievement</option></select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;"><label>Message *</label><textarea id="n-msg" rows="4" placeholder="Notice content..."></textarea></div>
+      <div class="form-group" style="margin-bottom:12px;"><label>Posted By</label><input type="text" id="n-by" placeholder="e.g. Headmaster"></div>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-outline" onclick="closeModal('modal-add-notice')" style="color:#666; margin-right:8px;">Cancel</button>
+        <button class="btn btn-success" onclick="addNotice()"><i class="fa fa-paper-plane"></i> Post Notice</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <h3><i class="fa fa-lock"></i> Login</h3>
+      <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center; padding:30px 20px;">
+      <div style="font-size:3rem; margin-bottom:12px;">🙏</div>
+      <p style="font-family:'Cinzel',serif; color:var(--maroon); margin-bottom:20px;">Saraswati Gyan Mandir</p>
+      <div class="form-group" style="margin-bottom:12px; text-align:left;"><label>Username</label><input type="text" placeholder="admin / teacher / student"></div>
+      <div class="form-group" style="margin-bottom:16px; text-align:left;"><label>Password</label><input type="password" placeholder="Enter password"></div>
+      <div class="form-group" style="margin-bottom:16px; text-align:left;"><label>Role</label><select><option>Admin</option><option>Teacher</option><option>Student</option></select></div>
+      <button class="btn btn-success" style="width:100%; padding:12px;" onclick="alert('Login feature — connect to backend for full authentication!'); closeModal(\'modal-login\')">
+        <i class="fa fa-sign-in-alt"></i> Login
+      </button>
+      <p style="font-size:0.75rem; color:#999; margin-top:12px;">Demo credentials: admin / admin123</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+let students = [
+  {roll:'6A01', name:'Anjali Verma', cls:'Class 6 A', father:'Ramji Verma', mobile:'98XXXXXXXX', status:'Active'},
+  {roll:'6A02', name:'Sanjay Kumar', cls:'Class 6 A', father:'Raju Kumar', mobile:'70XXXXXXXX', status:'Active'},
+  {roll:'6B01', name:'Priya Sharma', cls:'Class 6 B', father:'Dinesh Sharma', mobile:'62XXXXXXXX', status:'Active'},
+  {roll:'7A01', name:'Rahul Patel', cls:'Class 7 A', father:'Arvind Patel', mobile:'80XXXXXXXX', status:'Active'},
+  {roll:'7A02', name:'Sunita Tiwari', cls:'Class 7 A', father:'Shiv Tiwari', mobile:'99XXXXXXXX', status:'Active'},
+  {roll:'7B01', name:'Ravi Yadav', cls:'Class 7 B', father:'Suresh Yadav', mobile:'95XXXXXXXX', status:'Active'},
+  {roll:'8A01', name:'Deepa Singh', cls:'Class 8 A', father:'Brijesh Singh', mobile:'88XXXXXXXX', status:'Active'},
+  {roll:'8A02', name:'Mohit Gupta', cls:'Class 8 A', father:'Anil Gupta', mobile:'77XXXXXXXX', status:'Active'},
+  {roll:'8B01', name:'Kavita Mishra', cls:'Class 8 B', father:'Raghav Mishra', mobile:'92XXXXXXXX', status:'Inactive'},
+];
+
+let teachers = [
+  {name:'Sh. Ram Prasad Sharma', subject:'Hindi', cls:'Class 7 A', qual:'M.A., B.Ed', mobile:'94XXXXXXXX', status:'Active'},
+  {name:'Sh. Arvind Kumar', subject:'Math', cls:'Class 8 A', qual:'M.Sc., B.Ed', mobile:'87XXXXXXXX', status:'Active'},
+  {name:'Smt. Sunita Devi', subject:'Science', cls:'Class 6 A', qual:'B.Sc., B.Ed', mobile:'78XXXXXXXX', status:'Active'},
+  {name:'Sh. Anil Tiwari', subject:'English', cls:'Class 8 B', qual:'M.A., B.Ed', mobile:'96XXXXXXXX', status:'Active'},
+  {name:'Smt. Rekha Verma', subject:'Social Science', cls:'Class 6 B', qual:'M.A., B.Ed', mobile:'75XXXXXXXX', status:'Active'},
+  {name:'Sh. Vinod Mishra', subject:'Sanskrit', cls:'Class 7 B', qual:'M.A.', mobile:'83XXXXXXXX', status:'Active'},
+];
+
+let attendanceData = {};
+
+// ── NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+
+  if (id === 'students') renderStudents();
+  if (id === 'teachers') renderTeachers();
+  if (id === 'attendance') { setTodayDate(); loadAttendance(); }
+}
+
+// ── TODAY DATE ──
+function setTodayDate() {
+  const d = new Date();
+  document.getElementById('today-date').textContent = d.toLocaleDateString('en-IN', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  const attDate = document.getElementById('att-date');
+  if (attDate) attDate.valueAsDate = d;
+}
+setTodayDate();
+
+// ── STUDENTS ──
+function renderStudents(list) {
+  list = list || students;
+  const tb = document.getElementById('student-tbody');
+  if (!tb) return;
+  tb.innerHTML = list.map((s,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${s.roll}</strong></td>
+      <td>${s.name}</td>
+      <td>${s.cls}</td>
+      <td>${s.father}</td>
+      <td>${s.mobile}</td>
+      <td><span class="badge ${s.status==='Active'?'badge-success':'badge-danger'}">${s.status}</span></td>
+      <td>
+        <button class="btn btn-blue" style="padding:4px 10px;font-size:0.75rem;" onclick="editStudent(${i})"><i class="fa fa-edit"></i></button>
+        <button class="btn btn-danger" style="padding:4px 10px;font-size:0.75rem;" onclick="deleteStudent(${i})"><i class="fa fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterStudents() {
+  const q = (document.getElementById('student-search')?.value || '').toLowerCase();
+  const cls = document.getElementById('class-filter')?.value || 'all';
+  const filtered = students.filter(s =>
+    (cls === 'all' || s.cls === cls) &&
+    (s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q))
+  );
+  renderStudents(filtered);
+}
+
+function addStudent() {
+  const name = document.getElementById('s-name').value.trim();
+  const roll = document.getElementById('s-roll').value.trim();
+  const cls = document.getElementById('s-class').value;
+  const father = document.getElementById('s-father').value.trim();
+  const mobile = document.getElementById('s-mobile').value.trim();
+  if (!name || !roll || !father) { alert('Please fill required fields!'); return; }
+  students.push({roll, name, cls, father, mobile, status:'Active'});
+  closeModal('modal-add-student');
+  renderStudents();
+  showToast('Student added successfully!');
+}
+
+function deleteStudent(i) {
+  if (confirm(`Delete ${students[i].name}?`)) { students.splice(i,1); renderStudents(); showToast('Student deleted.'); }
+}
+function editStudent(i) { alert('Edit functionality: Fill a form to update student data for ' + students[i].name); }
+
+// ── TEACHERS ──
+function renderTeachers() {
+  const tb = document.getElementById('teacher-tbody');
+  if (!tb) return;
+  tb.innerHTML = teachers.map((t,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${t.name}</strong></td>
+      <td>${t.subject}</td>
+      <td>${t.cls}</td>
+      <td>${t.qual}</td>
+      <td>${t.mobile}</td>
+      <td><span class="badge ${t.status==='Active'?'badge-success':'badge-danger'}">${t.status}</span></td>
+    </tr>
+  `).join('');
+}
+
+function addTeacher() {
+  const name = document.getElementById('t-name').value.trim();
+  const subject = document.getElementById('t-subject').value;
+  const qual = document.getElementById('t-qual').value;
+  const cls = document.getElementById('t-class').value;
+  const mobile = document.getElementById('t-mobile').value;
+  if (!name) { alert('Enter teacher name!'); return; }
+  teachers.push({name, subject, cls, qual, mobile, status:'Active'});
+  closeModal('modal-add-teacher');
+  renderTeachers();
+  showToast('Teacher added!');
+}
+
+// ── ATTENDANCE ──
+const classStudents = {
+  'Class 6 A': ['Anjali Verma','Sanjay Kumar','Pooja Yadav','Vikas Singh','Meena Patel','Arun Tiwari'],
+  'Class 6 B': ['Priya Sharma','Rohit Kumar','Sunita Verma','Manish Mishra'],
+  'Class 7 A': ['Rahul Patel','Sunita Tiwari','Amit Yadav','Sonu Singh','Ritu Gupta'],
+  'Class 7 B': ['Ravi Yadav','Seema Kumar','Ajay Tiwari','Nisha Patel'],
+  'Class 8 A': ['Deepa Singh','Mohit Gupta','Sachin Verma','Kavita Yadav','Rajan Mishra'],
+  'Class 8 B': ['Kavita Mishra','Suraj Kumar','Neha Tiwari','Pankaj Singh'],
+};
+
+function loadAttendance() {
+  const cls = document.getElementById('att-class')?.value;
+  if (!cls) return;
+  const stds = classStudents[cls] || [];
+  const list = document.getElementById('att-list');
+  if (!list) return;
+  if (!attendanceData[cls]) attendanceData[cls] = {};
+  list.innerHTML = stds.map((name,i) => {
+    const status = attendanceData[cls][i] || 'none';
+    return `<div class="att-row">
+      <span style="width:24px;color:#999;font-size:0.8rem;">${i+1}</span>
+      <span class="att-name">${name}</span>
+      <div class="att-toggle">
+        <button class="att-btn ${status==='P'?'present':'inactive'}" onclick="markAtt(this,'P','${cls}',${i})">P</button>
+        <button class="att-btn ${status==='A'?'absent':'inactive'}" onclick="markAtt(this,'A','${cls}',${i})">A</button>
+      </div>
+    </div>`;
+  }).join('');
+  updateAttSummary(cls);
+}
+
+function markAtt(btn, status, cls, idx) {
+  if (!attendanceData[cls]) attendanceData[cls] = {};
+  attendanceData[cls][idx] = status;
+  const row = btn.closest('.att-row');
+  row.querySelectorAll('.att-btn').forEach(b => b.className = 'att-btn inactive');
+  if (status === 'P') btn.className = 'att-btn present';
+  else btn.className = 'att-btn absent';
+  updateAttSummary(cls);
+}
+
+function markAllPresent() {
+  const cls = document.getElementById('att-class')?.value;
+  const stds = classStudents[cls] || [];
+  stds.forEach((_,i) => { if (!attendanceData[cls]) attendanceData[cls] = {}; attendanceData[cls][i] = 'P'; });
+  loadAttendance();
+}
+
+function updateAttSummary(cls) {
+  const stds = classStudents[cls] || [];
+  let p=0, a=0;
+  stds.forEach((_,i) => { if (attendanceData[cls]?.[i]==='P') p++; else if (attendanceData[cls]?.[i]==='A') a++; });
+  const summ = document.getElementById('att-summary');
+  if (summ) summ.innerHTML = `<i class="fa fa-check-circle" style="color:green"></i> Present: <strong>${p}</strong> &nbsp;&nbsp; <i class="fa fa-times-circle" style="color:red"></i> Absent: <strong>${a}</strong> &nbsp;&nbsp; Unmarked: <strong>${stds.length-p-a}</strong> &nbsp;&nbsp; | Total: ${stds.length}`;
+}
+
+function saveAttendance() {
+  showToast('Attendance saved for ' + (document.getElementById('att-class')?.value || '') + ' ✅');
+}
+
+// ── RESULTS ──
+function loadResults() {
+  const cls = document.getElementById('res-class').value;
+  const exam = document.getElementById('res-exam').value;
+  if (!cls || !exam) { alert('Please select class and exam!'); return; }
+  const subjects = ['Hindi','English','Math','Science','Social Sci.','Sanskrit'];
+  const studentNames = (classStudents[cls] || ['Student 1','Student 2','Student 3']);
+  const area = document.getElementById('result-table-area');
+  const rows = studentNames.map((name,i) => {
+    const marks = subjects.map(() => Math.floor(Math.random()*41)+60);
+    const total = marks.reduce((a,b)=>a+b,0);
+    const pct = ((total/(subjects.length*100))*100).toFixed(1);
+    const pass = pct >= 33;
+    return `<tr>
+      <td>${i+1}</td>
+      <td><strong>${name}</strong></td>
+      ${marks.map(m=>`<td style="text-align:center">${m}</td>`).join('')}
+      <td style="text-align:center"><strong>${total}</strong></td>
+      <td style="text-align:center">${pct}%</td>
+      <td><span class="badge ${pass?'badge-success':'badge-danger'}">${pass?'Pass':'Fail'}</span></td>
+    </tr>`;
+  }).join('');
+  area.innerHTML = `
+    <p style="margin-bottom:12px; color:#666; font-size:0.85rem;">📋 ${cls} | ${exam} Exam | Max Marks: ${subjects.length*100}</p>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Name</th>
+        ${subjects.map(s=>`<th>${s}</th>`).join('')}
+        <th>Total</th><th>%</th><th>Result</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <button class="btn btn-blue" style="margin-top:12px" onclick="window.print()"><i class="fa fa-print"></i> Print Result</button>
+  `;
+}
+
+// ── FEES ──
+function searchFee() {
+  const q = document.getElementById('fee-search').value.trim().toLowerCase();
+  const found = students.find(s => s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q));
+  const area = document.getElementById('fee-result');
+  if (!found) { area.innerHTML = '<p style="color:red; margin-top:8px;">Student not found.</p>'; return; }
+  const paid = ['April','May','June','July','August'];
+  const pending = ['September','October','November','December','January','February'];
+  area.innerHTML = `
+    <div style="background:#FFF3E0; border-radius:8px; padding:14px; margin-top:12px;">
+      <h4 style="color:var(--maroon);">${found.name} | ${found.roll} | ${found.cls}</h4>
+      <p style="font-size:0.82rem; color:#666; margin:4px 0 12px;">Father: ${found.father} | ${found.mobile}</p>
+      ${paid.map(m=>`<div class="fee-status"><span>📅 ${m} 2025 – Tuition Fee</span><span class="badge badge-success">Paid ✓</span></div>`).join('')}
+      ${pending.map(m=>`<div class="fee-status"><span>📅 ${m} – Tuition Fee</span><span class="badge badge-warning">Pending</span></div>`).join('')}
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-success btn-sm" style="font-size:0.82rem; padding:6px 14px;" onclick="showToast('Payment recorded!')"><i class="fa fa-rupee-sign"></i> Collect Fee</button>
+        <button class="btn btn-blue" style="font-size:0.82rem; padding:6px 14px;" onclick="window.print()"><i class="fa fa-print"></i> Print Receipt</button>
+      </div>
+    </div>`;
+}
+
+// ── NOTICES ──
+function addNotice() {
+  const title = document.getElementById('n-title').value.trim();
+  const msg = document.getElementById('n-msg').value.trim();
+  const cat = document.getElementById('n-cat').value;
+  const by = document.getElementById('n-by').value || 'Admin';
+  if (!title || !msg) { alert('Fill title and message!'); return; }
+  const catBadge = {General:'badge-info', Important:'badge-danger', Holiday:'badge-warning', Exam:'badge-info', Achievement:'badge-success'};
+  const d = new Date().toLocaleDateString('en-IN');
+  const html = `<div class="notice-item">
+    <span class="badge ${catBadge[cat]||'badge-info'}" style="float:right">${cat}</span>
+    <h4>${title}</h4>
+    <p>${msg}</p>
+    <div class="notice-date">📅 ${d} | Posted by: ${by}</div>
+  </div>`;
+  document.getElementById('notice-board').insertAdjacentHTML('afterbegin', html);
+  closeModal('modal-add-notice');
+  document.getElementById('n-title').value=''; document.getElementById('n-msg').value=''; document.getElementById('n-by').value='';
+  showToast('Notice posted!');
+}
+
+// ── MODAL ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openLogin() { openModal('modal-login'); }
+window.onclick = e => { if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open'); };
+
+// ── TOAST ──
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;background:var(--green);color:white;padding:12px 20px;border-radius:8px;font-size:0.9rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:opacity 0.3s;';
+    document.body.appendChild(t);
+  }
+  t.textContent = '✅ ' + msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+}
+
+// Init
+renderStudents();
+renderTeachers();
+</script>
+</body>
+</html>
